@@ -98,6 +98,8 @@
     if (!t) return;
     show(+t.dataset.index);
     lb.showModal();
+    // Öppnad med finger/mus (inte tangentbord): ta bort fokus från stäng-knappen så att ingen fokusram syns
+    if (e.detail > 0 && document.activeElement) document.activeElement.blur();
   });
   lb.querySelector('.lb-close').onclick = function () { lb.close(); };
   lb.querySelector('.lb-prev').onclick = function (e) { e.stopPropagation(); show(current - 1); };
