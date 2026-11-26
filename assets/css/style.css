@@ -47,7 +47,7 @@ body.skev  {--tile:#6DF466; --deep:#34A62E; --ink:#000;    --text:#1f6e1c}  /* f
    Hela rutnätet ska alltid rymmas i fönstret (ingen scroll).
    Proportioner från mallen: mellanrum = 9,3 % av rutan, kant = 9,1 % av rutan.
    Bredd:  3 rutor + 2 mellanrum + 2 kanter = 3,368 rutor
-   Höjd:   5 rutor + 4 mellanrum + 2 kanter = 5,554 rutor (+ 24px för start-länken) */
+   Höjd:   5 rutor + 4 mellanrum + 2 kanter = 5,554 rutor (+ 40px för start-länken) */
 body.gallery-page{height:100vh;height:100dvh;overflow:hidden;padding-top:calc(var(--t) * .091)}
 .grid{
   width:calc(3 * var(--t) + 2 * var(--g));
@@ -89,11 +89,13 @@ body.kaross .tile-img{--img-opacity:1}  /* KAROSS: inga transparenta bilder */
 .tile-empty{cursor:default}
 .tile:focus-visible{outline:4px solid var(--deep);outline-offset:3px}
 
-.home{position:fixed;left:0;right:0;bottom:0;height:24px;width:calc(3 * var(--t) + 2 * var(--g));margin:0 auto;font-size:13px;line-height:20px;letter-spacing:.04em}
-body.gallery-page{--t:min(calc(100vw / 3.368), calc((100vh - 24px) / 5.554));--g:calc(var(--t) * .093)}
-@supports (height:100dvh){body.gallery-page{--t:min(calc(100vw / 3.368), calc((100dvh - 24px) / 5.554))}}
-.home a{color:var(--text);text-decoration:none;opacity:.7}
+.home{position:fixed;left:0;right:0;bottom:0;height:40px;width:calc(3 * var(--t) + 2 * var(--g));margin:0 auto;font-size:18px;line-height:32px;letter-spacing:.03em}
+body.gallery-page{--t:min(calc(100vw / 3.368), calc((100vh - 40px) / 5.554));--g:calc(var(--t) * .093)}
+@supports (height:100dvh){body.gallery-page{--t:min(calc(100vw / 3.368), calc((100dvh - 40px) / 5.554))}}
+.home a{color:var(--text);text-decoration:none;opacity:.85;display:inline-flex;align-items:center;gap:.35em}
 .home a:hover{opacity:1}
+.home .arrow{font-size:1.5em;line-height:1;transition:transform .2s ease}
+.home a:hover .arrow{transform:translateX(-4px)}
 
 /* Lightbox */
 .lightbox{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:transparent}
