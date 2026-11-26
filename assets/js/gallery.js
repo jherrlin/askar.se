@@ -81,9 +81,17 @@
   var lb = document.getElementById('lightbox');
   var lbImg = lb.querySelector('img');
   var current = 0;
+  var preloaded = {};
+  function preload(i) {
+    i = (i + G.images.length) % G.images.length;
+    if (preloaded[i]) return;
+    preloaded[i] = new Image();
+    preloaded[i].src = G.base + G.images[i];
+  }
   function show(i) {
     current = (i + G.images.length) % G.images.length;
     lbImg.src = G.base + G.images[current];
+    preload(current + 1); preload(current - 1);
   }
   grid.addEventListener('click', function (e) {
     var t = e.target.closest('.tile-img');
@@ -94,7 +102,73 @@
   lb.querySelector('.lb-close').onclick = function () { lb.close(); };
   lb.querySelector('.lb-prev').onclick = function (e) { e.stopPropagation(); show(current - 1); };
   lb.querySelector('.lb-next').onclick = function (e) { e.stopPropagation(); show(current + 1); };
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbImg) lb.close(); });
+  var justSwiped = false;
+  lb.addEventListener('click', function (e) {
+    if (justSwiped) { justSwiped = false; return; }
+    if (e.target === lb || e.target === lbImg) lb.close();
+  });
+
+  // Swipe i bildvisningen (mobil): vänster/höger = nästa/föregående bild, nedåt = stäng.
+  // Bilden följer fingret medan man drar.
+  var sx = 0, sy = 0, st = 0, dx = 0, dy = 0, axis = null, tracking = false;
+  function setImg(transform, opacity, animate) {
+    lbImg.style.transition = animate ? 'transform .22s ease-out, opacity .22s ease-out' : 'none';
+    lbImg.style.transform = transform;
+    lbImg.style.opacity = opacity;
+  }
+  lb.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1 || e.target.closest('button')) { tracking = false; return; }
+    tracking = true; axis = null; dx = dy = 0;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, { passive: true });
+  lb.addEventListener('touchmove', function (e) {
+    if (!tracking) return;
+    if (e.touches.length !== 1) { tracking = false; setImg('', '', true); return; }
+    dx = e.touches[0].clientX - sx; dy = e.touches[0].clientY - sy;
+    if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (!axis) return;
+    e.preventDefault();
+    if (axis === 'x') setImg('translateX(' + dx + 'px)', 1 - Math.min(Math.abs(dx) / innerWidth, .5), false);
+    else if (dy > 0) setImg('translateY(' + dy + 'px)', 1 - Math.min(dy / innerHeight, .6), false);
+  }, { passive: false });
+  lb.addEventListener('touchend', function () {
+    if (!tracking || !axis) { tracking = false; return; }
+    tracking = false; justSwiped = true;
+    setTimeout(function () { justSwiped = false; }, 400);
+    var fast = (Date.now() - st) < 300;
+    if (axis === 'x' && (Math.abs(dx) > innerWidth * .2 || (fast && Math.abs(dx) > 40))) {
+      var dir = dx < 0 ? 1 : -1;
+      setImg('translateX(' + (-dir * innerWidth) + 'px)', 0, true);
+      setTimeout(function () {
+        show(current + dir);
+        setImg('translateX(' + (dir * innerWidth * .4) + 'px)', 0, false);
+        void lbImg.offsetWidth;
+        setImg('translateX(0)', 1, true);
+      }, 180);
+    } else if (axis === 'y' && (dy > innerHeight * .2 || (fast && dy > 60))) {
+      setImg('translateY(' + innerHeight + 'px)', 0, true);
+      setTimeout(function () { lb.close(); }, 180);
+    } else {
+      setImg('', '', true);
+    }
+  });
+  lb.addEventListener('touchcancel', function () { tracking = false; setImg('', '', true); });
+  lb.addEventListener('close', function () { setImg('', '', false); });
+
+  // Swipe på rutnätet (mobil): vänster/höger = nästa/föregående sida
+  var gx = 0, gy = 0, gt = 0, gTrack = false;
+  document.addEventListener('touchstart', function (e) {
+    gTrack = !lb.open && e.touches.length === 1;
+    if (gTrack) { gx = e.touches[0].clientX; gy = e.touches[0].clientY; gt = Date.now(); }
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!gTrack || lb.open) return;
+    gTrack = false;
+    var t = e.changedTouches[0], ddx = t.clientX - gx, ddy = t.clientY - gy;
+    if (Math.abs(ddx) < 50 || Math.abs(ddx) < Math.abs(ddy) * 1.5 || Date.now() - gt > 800) return;
+    if (ddx < 0 && page < pages.length) location.href = url(page + 1);
+    if (ddx > 0 && page > 1) location.href = url(page - 1);
+  }, { passive: true });
 
   // Hover-skak (används på KAROSS): OM-rutorna skakar när muspekaren förs över dem
   if (G.shakeOnHover) {
