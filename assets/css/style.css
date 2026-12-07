@@ -94,7 +94,7 @@ body.gallery-page{--t:min(calc(100vw / 3.368), calc((100vh - 40px) / 5.554));--g
 @supports (height:100dvh){body.gallery-page{--t:min(calc(100vw / 3.368), calc((100dvh - 40px) / 5.554))}}
 .home a{color:var(--text);text-decoration:none;opacity:.85;display:inline-flex;align-items:center;gap:.35em}
 .home a:hover{opacity:1}
-.home .arrow{font-size:1.5em;line-height:1;transition:transform .2s ease}
+.home .arrow{font-size:2em;line-height:1;transition:transform .2s ease}
 .home a:hover .arrow{transform:translateX(-4px)}
 
 /* Lightbox */
@@ -233,3 +233,11 @@ body.page-om.skev{background:var(--tile)}
 .om-galleri h2.om-fun{white-space:nowrap;font-size:min(34px,max(22px,4.8vw),calc((100vw - 48px) / 17))}  /* "Kommande utställningar 2027" ≈ 16 em i Fontdiner Swanky (mätt i PSD) */
 .om-galleri .om-contact ul{font-size:min(38px,max(22px,5vw),calc((71vw - 48px) / 10.4))}  /* e-postraden ≈ 10.3 em */
 .om-galleri .om-contact li{flex-wrap:nowrap;white-space:nowrap}
+/* Tillbaka-pilen på undersidorna */
+.om-back a{display:inline-flex;align-items:center;gap:.35em}
+.om-back .arrow{display:inline-block;text-decoration:none;font-size:1.8em;line-height:1;transition:transform .2s ease}
+.om-back a:hover .arrow{transform:translateX(-4px)}
+.om-back a{text-decoration:none}
+.om-back .label{text-decoration:underline}
+/* Pilen centrerad mot textens mitt */
+.home .arrow,.om-back .arrow{position:relative;top:-.09em}
