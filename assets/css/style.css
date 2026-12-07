@@ -230,7 +230,7 @@ body.page-om.skev{background:var(--tile)}
 .om-askar{--mascot-bottom:calc(var(--mascot-w) * .36)}
 @media (max-width:420px){.om-askar{--mascot-bottom:calc(var(--mascot-w) * .45)}}  /* mobil: roboten får inte gå ner i Instagram-raden */
 /* Galleriet: länkar bryts aldrig på mobil */
-.om-galleri h2.om-fun{white-space:nowrap;font-size:min(34px,max(22px,4.8vw),calc((100vw - 48px) / 17))}  /* "Kommande utställningar 2027" ≈ 16 em i Fontdiner Swanky (mätt i PSD) */
+.om-galleri h2.om-fun{white-space:nowrap;font-size:min(42px,max(24px,6vw),calc((100vw - 48px) / 14))}  /* "Kommande utställningar" ≈ 13 em i Fontdiner Swanky (mätt i PSD) */
 .om-galleri .om-contact ul{font-size:min(38px,max(22px,5vw),calc((71vw - 48px) / 10.4))}  /* e-postraden ≈ 10.3 em */
 .om-galleri .om-contact li{flex-wrap:nowrap;white-space:nowrap}
 /* Tillbaka-pilen på undersidorna */
@@ -241,3 +241,4 @@ body.page-om.skev{background:var(--tile)}
 .om-back .label{text-decoration:underline}
 /* Pilen centrerad mot textens mitt */
 .home .arrow,.om-back .arrow{position:relative;top:-.09em}
+.om-galleri h2.om-fun + h2.om-fun{margin-top:calc(clamp(16px,3.5vw,28px) - clamp(40px,8vw,64px))}  /* de två rubrikerna närmare varandra */
