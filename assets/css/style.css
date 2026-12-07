@@ -117,34 +117,46 @@ body.gallery-page{--t:min(calc(100vw / 3.368), calc((100vh - 40px) / 5.554));--g
 .om h1{font-size:34px;margin:0 0 12px}
 .om a,.stub a{color:var(--text)}
 .placeholder{opacity:.6;font-style:italic}
-/* Om Åskar – färger och typsnitt från images/om/01_åskar.psd
-   Etiketter/kontakt: Athelas (macOS), annars Crimson Pro. Värden: Fontdiner Swanky. */
-body.page-om.askar{background:var(--tile)}
-.om-askar{--om-label:#2A5E8E;--om-serif:"Athelas","Crimson Pro",Georgia,serif;--om-fun:"Fontdiner Swanky",cursive;
-  font-family:var(--om-serif);color:#fff;max-width:680px;padding-top:5vh}
+/* Om-kort (Om Åskar, Om galleriet …) – färger och typsnitt från images/om/*.psd
+   Athelas (macOS), annars Crimson Pro. Fontdiner Swanky för de lekfulla texterna. */
+body.page-om.askar,body.page-om.kaross{background:var(--tile)}
+.om-card{--om-serif:"Athelas","Crimson Pro",Georgia,serif;--om-fun:"Fontdiner Swanky",cursive;
+  --mascot-w:min(22vw,140px);--mascot-bottom:calc(var(--mascot-w) * .45);--bubble-shift:-.32;
+  font-family:var(--om-serif);color:var(--om-text);max-width:680px;padding-top:5vh}
+.om-askar{--om-text:#fff;--om-label:#2A5E8E;--bubble-bg:#B167B2;--bubble-fg:#FFF48E}
+.om-galleri{--om-text:#FDF49B;--om-label:#FDF49B;--bubble-bg:#8A4C8B;--bubble-fg:#FDF49B;
+  --mascot-w:min(25vw,170px);--mascot-bottom:0px;--bubble-shift:-.2}
 .om-head{margin:0 0 28px}
 .om-head img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
 .om-facts{margin:0 0 40px;font-size:clamp(20px,4.4vw,29px);line-height:1.2}
 .om-facts div{margin:0 0 .25em}
 .om-facts dt{display:inline;color:var(--om-label)}
-.om-facts dd{display:inline;margin:0;font-family:var(--om-fun);font-size:.79em;color:#fff}
-.om-contact{position:relative;padding-right:min(26vw,170px)}
-.om-contact h2{font-weight:400;font-size:clamp(30px,6vw,40px);margin:0 0 .2em;color:#fff}
+.om-facts dd{display:inline;margin:0;font-family:var(--om-fun);font-size:.79em;color:var(--om-text)}
+.om-contact{position:relative;padding-right:calc(var(--mascot-w) + min(4vw,30px))}
+.om-contact h2{font-weight:400;font-size:clamp(30px,6vw,40px);margin:0 0 .2em;color:var(--om-text)}
 .om-contact ul{list-style:none;padding:0;margin:0;font-size:clamp(22px,5vw,38px);line-height:1.5}
 .om-contact li{display:flex;align-items:center;flex-wrap:wrap;gap:0 .25em}
 .om-contact li img{width:.8em;height:.8em}
 .om-contact .sep{color:var(--om-label)}
-.om-askar .om-contact a{color:#fff;text-decoration:none}
-.om-askar .om-contact a:hover,.om-askar .om-contact a:focus-visible{text-decoration:underline}
-.om-askar .om-contact .om-bubble{display:block;width:fit-content;position:relative;
-  margin:0 calc(min(22vw,140px) * -.32) 1.1em auto;
-  background:#B167B2;color:#FFF48E;font-family:var(--om-fun);font-size:clamp(22px,5vw,34px);line-height:1.2;
-  padding:.45em .55em .5em;text-decoration:none;box-shadow:0 2px 0 rgba(42,94,142,.25)}
-.om-bubble::after{content:"";position:absolute;right:.15em;top:calc(100% - 1px);width:1.1em;height:1em;background:#B167B2;
+.om-card .om-contact a{color:var(--om-text);text-decoration:none}
+.om-card .om-contact a:hover,.om-card .om-contact a:focus-visible{text-decoration:underline}
+.om-card .om-bubble{display:block;width:fit-content;position:relative;
+  margin:0 calc(var(--mascot-w) * var(--bubble-shift)) 1.1em auto;
+  background:var(--bubble-bg);color:var(--bubble-fg);font-family:var(--om-fun);font-size:clamp(22px,5vw,34px);line-height:1.2;
+  padding:.45em .55em .5em;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.om-bubble::after{content:"";position:absolute;right:.15em;top:calc(100% - 1px);width:1.1em;height:1em;background:var(--bubble-bg);
   clip-path:polygon(0 0,100% 0,72% 100%)}
-.om-robot{position:absolute;right:0;bottom:calc(min(22vw,140px) * .45);width:min(22vw,140px);height:auto}
-.om-askar .om-back{margin-top:40px;font-size:19px}
-.om-askar .om-back a{color:var(--om-label)}
+.om-mascot{position:absolute;right:0;bottom:var(--mascot-bottom);width:var(--mascot-w);height:auto}
+.om-card .om-back{margin-top:40px;font-size:19px}
+.om-card .om-back a{color:var(--om-label)}
+/* Om galleriet */
+.om-galleri .om-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6%;margin-bottom:clamp(40px,10vw,90px)}
+.om-galleri .om-head img{margin:0}
+.om-galleri .om-mark-g{flex:0 0 32%;text-align:center}
+.om-galleri .om-mark-g span{display:block;font-weight:400;font-size:clamp(24px,5.5vw,40px);line-height:1;margin-top:.05em}
+.om-galleri .om-logo{flex:0 1 58%;width:58%;min-width:0;margin-top:3%!important}
+.om-intro{font-size:clamp(24px,5.6vw,40px);line-height:1.2;margin:0 0 clamp(40px,9vw,70px)}
+.om-galleri h2.om-fun{font-family:var(--om-fun);font-weight:400;font-size:clamp(22px,4.8vw,34px);margin:0 0 clamp(40px,8vw,64px)}
 body.page-stub{background:var(--tile)}
 .stub{text-align:center;padding-top:14vh}
 .stub h1 img{max-width:80%;height:auto}
