@@ -163,3 +163,16 @@ body.page-stub{background:var(--tile)}
 .stub .sub{color:var(--ink);font-size:26px;margin-top:-10px}
 body.kaross .stub,body.kaross .stub a{color:#FFF48E}
 body.skev .stub,body.skev .stub a{color:#000}
+/* Konstnärer på Kaross – images/om/02b_konstnärer.psd */
+.om-artists{--om-serif:"Athelas","Crimson Pro",Georgia,serif;font-family:var(--om-serif);color:#FDF49B;max-width:680px;padding-top:2.5vh}
+.om-artists h1{width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto clamp(14px,3vw,22px);background:#9E549F;color:#FDF49B;
+  font-weight:400;font-size:clamp(20px,5.2vw,36px);line-height:1.2;padding:.2em .85em .25em;text-align:center}
+.om-artists .artist-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:.6em;
+  font-size:clamp(13px,4.15vw,28.5px);line-height:1.27}
+.om-artists .artist-list li:nth-child(even){text-align:right}
+.om-artists .om-back{margin-top:40px;font-size:19px}
+.om-artists .om-back a{color:#FDF49B}
+.om-galleri h2.om-fun a{color:inherit;text-decoration:none}
+.om-galleri h2.om-fun a:hover,.om-galleri h2.om-fun a:focus-visible{text-decoration:underline}
+/* Kommande utställningar */
+.om-artists .exhibition-list{list-style:none;padding:0;margin:0;font-size:clamp(13px,4.15vw,28.5px);line-height:1.27}
