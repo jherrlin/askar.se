@@ -117,6 +117,34 @@ body.gallery-page{--t:min(calc(100vw / 3.368), calc((100vh - 40px) / 5.554));--g
 .om h1{font-size:34px;margin:0 0 12px}
 .om a,.stub a{color:var(--text)}
 .placeholder{opacity:.6;font-style:italic}
+/* Om Åskar – färger och typsnitt från images/om/01_åskar.psd
+   Etiketter/kontakt: Athelas (macOS), annars Crimson Pro. Värden: Fontdiner Swanky. */
+body.page-om.askar{background:var(--tile)}
+.om-askar{--om-label:#2A5E8E;--om-serif:"Athelas","Crimson Pro",Georgia,serif;--om-fun:"Fontdiner Swanky",cursive;
+  font-family:var(--om-serif);color:#fff;max-width:680px;padding-top:5vh}
+.om-head{margin:0 0 28px}
+.om-head img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.om-facts{margin:0 0 40px;font-size:clamp(20px,4.4vw,29px);line-height:1.2}
+.om-facts div{margin:0 0 .25em}
+.om-facts dt{display:inline;color:var(--om-label)}
+.om-facts dd{display:inline;margin:0;font-family:var(--om-fun);font-size:.79em;color:#fff}
+.om-contact{position:relative;padding-right:min(26vw,170px)}
+.om-contact h2{font-weight:400;font-size:clamp(30px,6vw,40px);margin:0 0 .2em;color:#fff}
+.om-contact ul{list-style:none;padding:0;margin:0;font-size:clamp(22px,5vw,38px);line-height:1.5}
+.om-contact li{display:flex;align-items:center;flex-wrap:wrap;gap:0 .25em}
+.om-contact li img{width:.8em;height:.8em}
+.om-contact .sep{color:var(--om-label)}
+.om-askar .om-contact a{color:#fff;text-decoration:none}
+.om-askar .om-contact a:hover,.om-askar .om-contact a:focus-visible{text-decoration:underline}
+.om-askar .om-contact .om-bubble{display:block;width:fit-content;position:relative;
+  margin:0 calc(min(22vw,140px) * -.32) 1.1em auto;
+  background:#B167B2;color:#FFF48E;font-family:var(--om-fun);font-size:clamp(22px,5vw,34px);line-height:1.2;
+  padding:.45em .55em .5em;text-decoration:none;box-shadow:0 2px 0 rgba(42,94,142,.25)}
+.om-bubble::after{content:"";position:absolute;right:.15em;top:calc(100% - 1px);width:1.1em;height:1em;background:#B167B2;
+  clip-path:polygon(0 0,100% 0,72% 100%)}
+.om-robot{position:absolute;right:0;bottom:calc(min(22vw,140px) * .45);width:min(22vw,140px);height:auto}
+.om-askar .om-back{margin-top:40px;font-size:19px}
+.om-askar .om-back a{color:var(--om-label)}
 body.page-stub{background:var(--tile)}
 .stub{text-align:center;padding-top:14vh}
 .stub h1 img{max-width:80%;height:auto}
