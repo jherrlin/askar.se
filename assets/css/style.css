@@ -219,3 +219,13 @@ body.page-om.skev{background:var(--tile)}
   .om-forlag .om-bubble{top:auto;bottom:calc(100% - .3em)}
 }
 @media (max-width:420px){.om-artists{--pad:16px;padding-left:16px;padding-right:16px}}
+/* Undvik ensamma ord på sista raden (mobil) */
+.om-card .om-facts div,.om-card .om-intro,.om-card .om-contact li{text-wrap:pretty}
+.om-card .nowrap{white-space:nowrap}
+.om-askar .om-contact ul{font-size:min(38px,max(22px,5vw),calc((100vw - 48px) / 13.3))}  /* Instagram-raden ryms alltid på en rad */
+.om-askar .om-contact li{flex-wrap:nowrap}
+.om-askar .om-contact li:last-child{margin-right:calc(-1 * (var(--mascot-w) + min(4vw,30px)))}  /* sista raden ligger under roboten och får använda hela bredden */
+.om-card .om-bubble{white-space:nowrap;max-width:none}
+.om-askar .om-bubble{top:-.45em}
+.om-askar{--mascot-bottom:calc(var(--mascot-w) * .36)}
+@media (max-width:420px){.om-askar{--mascot-bottom:calc(var(--mascot-w) * .45)}}  /* mobil: roboten får inte gå ner i Instagram-raden */
