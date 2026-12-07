@@ -176,3 +176,25 @@ body.skev .stub,body.skev .stub a{color:#000}
 .om-galleri h2.om-fun a:hover,.om-galleri h2.om-fun a:focus-visible{text-decoration:underline}
 /* Kommande utställningar */
 .om-artists .exhibition-list{list-style:none;padding:0;margin:0;font-size:clamp(13px,4.15vw,28.5px);line-height:1.27}
+/* Om förlaget – images/om/02c_förlag.psd */
+.om-forlag{--mascot-w:min(30vw,210px)}
+.om-forlag .om-intro{margin-bottom:clamp(20px,4.5vw,34px)}
+.om-forlag .om-fun-links{margin:0 0 clamp(40px,9vw,80px)}
+.om-forlag .om-fun-links h2.om-fun{font-size:clamp(24px,5.6vw,40px);line-height:1.25;margin:0}
+.om-forlag .om-fun-links h2.om-fun + h2.om-fun{margin-top:.45em}
+.om-forlag .om-contact{padding-right:0}
+.om-forlag .om-bubble{position:absolute;right:.6em;top:-1em;margin:0}
+.om-forlag .om-mascot{bottom:0}
+/* Utgivna böcker – images/om/02d_utgivnaböcker.psd (mått från 1186 px bred mall) */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.om-books{--w:min(calc(100vw - 48px),632px);max-width:680px;font-family:"Athelas","Crimson Pro",Georgia,serif;color:#FFF48E;padding-top:calc(var(--w) * .038)}
+.om-books .book-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);
+  column-gap:calc(var(--w) * .0588);row-gap:calc(var(--w) * .0342)}
+.om-books .book-grid img{display:block;width:100%;height:auto}
+.om-books .book-info{grid-column:2 / 4;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right}
+.om-books .book-info p{margin:calc(var(--w) * .006) 0 0;font-size:calc(var(--w) * .0575);line-height:1.18}
+.om-books .book-info img{width:calc(var(--w) * .508)!important;margin-right:calc(var(--w) * -.0105);margin-bottom:calc(var(--w) * -.006)}
+.om-books .om-back{margin-top:40px;font-size:19px}
+.om-books .om-back a{color:#FFF48E}
+.om-forlag h2.om-fun a{color:inherit;text-decoration:none}
+.om-forlag h2.om-fun a:hover,.om-forlag h2.om-fun a:focus-visible{text-decoration:underline}
