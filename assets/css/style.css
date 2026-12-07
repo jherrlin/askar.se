@@ -121,7 +121,7 @@ body.gallery-page{--t:min(calc(100vw / 3.368), calc((100vh - 40px) / 5.554));--g
    Athelas (macOS), annars Crimson Pro. Fontdiner Swanky för de lekfulla texterna. */
 body.page-om.askar,body.page-om.kaross{background:var(--tile)}
 .om-card{--om-serif:"Athelas","Crimson Pro",Georgia,serif;--om-fun:"Fontdiner Swanky",cursive;
-  --mascot-w:min(22vw,140px);--mascot-bottom:calc(var(--mascot-w) * .45);--bubble-shift:-.32;
+  --mascot-w:min(22vw,140px);--mascot-bottom:calc(var(--mascot-w) * .45);--bubble-shift:-.5;
   font-family:var(--om-serif);color:var(--om-text);max-width:680px;padding-top:5vh}
 .om-askar{--om-text:#fff;--om-label:#2A5E8E;--bubble-bg:#B167B2;--bubble-fg:#FFF48E}
 .om-galleri{--om-text:#FDF49B;--om-label:#FDF49B;--bubble-bg:#8A4C8B;--bubble-fg:#FDF49B;
@@ -184,6 +184,7 @@ body.skev .stub,body.skev .stub a{color:#000}
 .om-forlag .om-fun-links h2.om-fun + h2.om-fun{margin-top:.45em}
 .om-forlag .om-contact{padding-right:0}
 .om-forlag .om-bubble{position:absolute;right:.6em;top:-1em;margin:0}
+.om-forlag .om-bubble::after{right:.5em;width:.85em;height:1.5em;clip-path:polygon(0 0,100% 0,62% 100%)}
 .om-forlag .om-mascot{bottom:0}
 /* Utgivna böcker – images/om/02d_utgivnaböcker.psd (mått från 1186 px bred mall) */
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -209,3 +210,4 @@ body.page-om.skev{background:var(--tile)}
 .om-skev .om-contact{padding-right:0}
 .om-skev .om-bubble{position:absolute;right:.2em;top:-2.4em;margin:0;box-shadow:none}
 .om-skev .om-bubble::after{right:2.2em;width:1.15em;height:1.6em;clip-path:polygon(0 0,100% 0,75% 100%)}
+.om-askar .om-bubble::after{right:.5em;width:.85em;height:1.5em;clip-path:polygon(0 0,100% 0,62% 100%)}
